@@ -1,0 +1,66 @@
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+  <div class="px-6 py-4">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <p-button
+          icon="pi pi-bars"
+          label="Menu"
+          [text]="true"
+          (onClick)="menu.toggle($event)"
+          styleClass="text-gray-600 hover:text-gray-900"
+        />
+        <p-menu #menu [model]="menuItems" [popup]="true" [appendTo]="'body'" styleClass="w-64" />
+
+        <div class="h-6 w-px bg-gray-300"></div>
+
+        <img src="wex-logo-red.png" alt="WEX" class="h-8" />
+      </div>
+
+      <div class="flex items-center gap-4">
+        <p-iconfield iconPosition="left" class="w-96">
+          <p-inputicon>
+            <i class="pi pi-sparkles"></i>
+          </p-inputicon>
+          <input
+            pInputText
+            type="text"
+            placeholder="Ask the assistant or browse..."
+            class="w-full"
+          />
+        </p-iconfield>
+
+        <p-button
+          icon="pi pi-microphone"
+          [text]="true"
+          [rounded]="true"
+          styleClass="text-gray-600 hover:text-gray-900"
+        />
+
+        <div class="h-6 w-px bg-gray-300"></div>
+
+        <p-button
+          icon="pi pi-globe"
+          [text]="true"
+          [rounded]="true"
+          styleClass="text-gray-600 hover:text-gray-900"
+        />
+
+        <p-overlaybadge value="1" severity="danger" styleClass="badge-sm" badgeSize="small">
+          <p-button
+            icon="pi pi-bell"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            styleClass="text-gray-600 hover:text-gray-900"
+          />
+        </p-overlaybadge>
+
+        <div class="h-6 w-px bg-gray-300"></div>
+
+        <button class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-gray-700 font-medium hover:bg-gray-400 transition-colors">
+          U
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

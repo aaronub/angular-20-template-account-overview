@@ -1,0 +1,22 @@
+<div class="bg-white rounded-lg border border-gray-200 p-4 h-full flex flex-col">
+  <div class="flex items-start justify-between mb-3 min-h-[29px]">
+    <h3 class="text-sm font-medium text-gray-900">{{ account.name }}</h3>
+    @if (account.daysLeftToFile > 0) {
+      <p-tag
+        [value]="account.daysLeftToFile + ' days left to file'"
+        severity="warn"
+        icon="pi pi-exclamation-triangle"
+        styleClass="!font-normal !text-[13px]"
+      />
+    }
+  </div>
+
+  <div class="text-3xl font-semibold text-gray-900 mb-3">
+    {{ account.balance | currency }}
+  </div>
+
+  <div class="flex items-center justify-between text-xs text-gray-600">
+    <span>Last day to file</span>
+    <span class="font-bold">{{ account.lastDayToFile }}</span>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+<div class="bg-white rounded-lg border border-gray-200 p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-semibold text-gray-900">Previous Plan Year</h2>
+    <p-select
+      [(ngModel)]="selectedYear"
+      [options]="yearOptions"
+      optionLabel="label"
+      optionValue="value"
+      [style]="{ width: '250px' }"
+    />
+  </div>
+
+  <p-table [value]="records" styleClass="p-datatable-sm" [selectionMode]="'single'">
+    <ng-template pTemplate="header">
+      <tr>
+        <th class="text-left">Year</th>
+        <th class="text-left">Account</th>
+        <th class="text-left">Election Amount</th>
+        <th class="text-left">Claims Processed</th>
+        <th class="text-left">Amount Forfeited</th>
+        <th class="text-left">Amount Rollover</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-record>
+      <tr class="cursor-pointer hover:bg-gray-50" (click)="onRowClick(record)">
+        <td class="text-sm">{{ record.year }}</td>
+        <td class="text-sm">{{ record.account }}</td>
+        <td class="text-sm">{{ record.electionAmount }}</td>
+        <td class="text-sm">{{ record.claimsProcessed }}</td>
+        <td class="text-sm">{{ record.amountForfeited }}</td>
+        <td class="text-sm">{{ record.amountRollover }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog
+    [(visible)]="visible"
+    [modal]="true"
+    [style]="{ width: '480px' }"
+    [draggable]="false"
+    [resizable]="false"
+    [closable]="true"
+    [focusOnShow]="false"
+  >
+    <ng-template #header>
+      <h1 class="text-2xl font-bold text-gray-900 m-0">Plan details</h1>
+    </ng-template>
+    @if (planDetails) {
+      <div class="py-2">
+        <div class="mb-4">
+          <p class="text-sm text-gray-600 mb-1">Year {{ planDetails.year }}</p>
+          <p class="text-base text-gray-900 font-normal">{{ planDetails.accountName }}</p>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Election Amount</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.electionAmount | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Amount Forfeited</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.amountForfeited | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Amount Rollover</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.amountRollover | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Available Balance</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.availableBalance | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Effective</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.effective }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">My Annual Election</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.myAnnualElection | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Company Contributions</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.companyContributions }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">My Contributions to Date</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.myContributionsToDate | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Estimated Payroll Deductions</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.estimatedPayrollDeductions | currency }}</span>
+          </div>
+
+          <div class="flex justify-between items-center py-2 border-b border-gray-200">
+            <span class="text-sm text-gray-700">Plan Year Balance</span>
+            <span class="text-sm text-gray-900 font-normal">{{ planDetails.planYearBalance | currency }}</span>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <h6 class="text-xl text-gray-900 mb-3">Claims</h6>
+          <div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-sm text-gray-700">Submitted</span>
+              <span class="text-sm text-gray-900 font-normal">{{ planDetails.claimsSubmitted | currency }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-sm text-gray-700">Paid</span>
+              <span class="text-sm text-gray-900 font-normal">{{ planDetails.claimsPaid | currency }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-sm text-gray-700">Pending</span>
+              <span class="text-sm text-gray-900 font-normal">{{ planDetails.claimsPending | currency }}</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-sm text-gray-700">Denied</span>
+              <span class="text-sm text-gray-900 font-normal">{{ planDetails.claimsDenied | currency }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-4 mt-6">
+          <p-button label="View Transactions" [outlined]="true" styleClass="!px-6" [autofocus]="false" />
+          <p-button label="View Claims" [outlined]="true" styleClass="!px-6" [autofocus]="false" />
+        </div>
+      </div>
+    }
+  </p-dialog>
+</div>

@@ -1,0 +1,163 @@
+<div class="bg-white rounded-lg border border-gray-200 p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-semibold text-gray-900">Recent Transactions</h2>
+    <div class="flex items-center gap-3">
+      <p-iconfield iconPosition="left" class="w-80">
+        <p-inputicon styleClass="pi pi-search" />
+        <input
+          pInputText
+          type="text"
+          [(ngModel)]="searchText"
+          (ngModelChange)="applyFilters()"
+          placeholder="Search"
+          class="w-full"
+        />
+      </p-iconfield>
+      <p-button
+        [icon]="showFilters ? 'pi pi-filter' : 'pi pi-filter-slash'"
+        [label]="showFilters ? 'Hide Filters' : 'Show Filters'"
+        [outlined]="true"
+        styleClass="text-sm"
+        (click)="toggleFilters()"
+      />
+    </div>
+  </div>
+
+  <p-table
+    [value]="filteredTransactions"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10, 20, 30]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Items per page"
+    styleClass="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr class="bg-gray-100">
+        <th class="text-left">
+          <div class="flex items-center gap-2">
+            Date
+            <i class="pi pi-sort-alt text-xs"></i>
+          </div>
+        </th>
+        <th class="text-left">Status</th>
+        <th class="text-left">Account</th>
+        <th class="text-left">Description</th>
+        <th class="text-left">Category</th>
+        <th class="text-right">Amount</th>
+      </tr>
+      @if (showFilters) {
+        <tr>
+          <th>
+            <div class="flex items-center gap-2">
+              <input
+                pInputText
+                type="text"
+                [(ngModel)]="dateFilter"
+                (ngModelChange)="applyFilters()"
+                placeholder="Search"
+                class="flex-1 text-sm"
+              />
+              <i class="pi pi-filter-slash text-gray-400 cursor-pointer" (click)="clearFilters()"></i>
+            </div>
+          </th>
+          <th>
+            <p-select
+              [(ngModel)]="statusFilter"
+              [options]="statusOptions"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="applyFilters()"
+              placeholder="Any"
+              [style]="{ width: '100%' }"
+              styleClass="text-sm"
+              appendTo="body"
+            />
+          </th>
+          <th>
+            <p-select
+              [(ngModel)]="accountFilter"
+              [options]="accountOptions"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="applyFilters()"
+              placeholder="Any"
+              [style]="{ width: '100%' }"
+              styleClass="text-sm"
+              appendTo="body"
+            />
+          </th>
+          <th>
+            <div class="flex items-center gap-2">
+              <input
+                pInputText
+                type="text"
+                [(ngModel)]="descriptionFilter"
+                (ngModelChange)="applyFilters()"
+                placeholder="Search"
+                class="flex-1 text-sm"
+              />
+              <i class="pi pi-filter-slash text-gray-400 cursor-pointer" (click)="clearFilters()"></i>
+            </div>
+          </th>
+          <th>
+            <p-select
+              [(ngModel)]="categoryFilter"
+              [options]="categoryOptions"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="applyFilters()"
+              placeholder="Any"
+              [style]="{ width: '100%' }"
+              styleClass="text-sm"
+              appendTo="body"
+            />
+          </th>
+          <th>
+            <div class="flex items-center justify-end gap-2">
+              <input
+                pInputText
+                type="number"
+                [(ngModel)]="amountFromFilter"
+                (ngModelChange)="applyFilters()"
+                placeholder="from"
+                class="w-16 text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              />
+              <input
+                pInputText
+                type="number"
+                [(ngModel)]="amountToFilter"
+                (ngModelChange)="applyFilters()"
+                placeholder="to"
+                class="w-16 text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              />
+            </div>
+          </th>
+        </tr>
+      }
+    </ng-template>
+    <ng-template pTemplate="body" let-transaction>
+      <tr>
+        <td class="text-sm">{{ transaction.date }}</td>
+        <td>
+          <p-tag
+            [value]="transaction.status"
+            [severity]="getStatusSeverity(transaction.status)"
+            styleClass="text-xs"
+          />
+        </td>
+        <td class="text-sm">{{ transaction.account }}</td>
+        <td class="text-sm">
+          <div>{{ transaction.description }}</div>
+          @if (transaction.descriptionSubtext) {
+            <div class="text-xs text-gray-500">{{ transaction.descriptionSubtext }}</div>
+          }
+        </td>
+        <td class="text-sm">{{ transaction.category }}</td>
+        <td class="text-right text-sm" [class.text-green-600]="transaction.amount > 0" [class.text-gray-900]="transaction.amount < 0">
+          {{ transaction.amount | currency }}
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

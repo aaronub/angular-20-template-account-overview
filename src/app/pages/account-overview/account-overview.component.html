@@ -1,0 +1,39 @@
+<div class="min-h-screen bg-gray-50">
+  <app-header />
+
+  <main class="max-w-[1400px] mx-auto p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-3xl font-bold text-gray-900">Account Overview</h1>
+      <div class="flex justify-end gap-3">
+        <p-button label="Send a Payment" [outlined]="true" />
+        <p-button label="Reimburse Myself"/>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      @for (account of accounts; track account.type) {
+        <app-fsa-account-card [account]="account" />
+      }
+    </div>
+
+    <div class="mb-6">
+      <app-recent-transactions />
+    </div>
+
+    <div class="mb-6">
+      <app-previous-plan-year />
+    </div>
+
+    <footer class="mt-12 pt-6 border-t border-gray-200">
+      <div class="flex items-center justify-center gap-6 text-sm text-gray-600 mb-4">
+        <a href="#" class="hover:text-gray-900">Copyright</a>
+        <a href="#" class="hover:text-gray-900">Disclaimer</a>
+        <a href="#" class="hover:text-gray-900">Privacy Policy</a>
+        <a href="#" class="hover:text-gray-900">Terms of Use</a>
+      </div>
+      <div class="text-center text-xs text-gray-500">
+        WEX Health Inc. 2004-2026. All rights reserved. Powered by WEX Health.
+      </div>
+    </footer>
+  </main>
+</div>
